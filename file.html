@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Липкий заголовок</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e8f5e8 0%, #d0e6d0 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .sticky-header {
+            position: sticky;
+            top: 0px;
+            background: linear-gradient(90deg, #1e8449 0%, #27ae60 100%);
+            color: white;
+            padding: 15px 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #1e8449;
+        }
+        
+        h2 {
+            color: #1e8449;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e8f5e8;
+        }
+        
+        p {
+            margin-bottom: 15px;
+        }
+        
+        .highlight {
+            background: #e8f5e8;
+            padding: 20px;
+            border-left: 4px solid #27ae60;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            border: 1px solid #d0e6d0;
+        }
+        
+        code {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #1e8449;
+            color: white;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .sticky-header {
+                flex-direction: column;
+                padding: 15px;
+            }
+            
+            .nav-links {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 5px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="sticky-header">
+        <div class="logo">
+            <span class="logo-icon">🌲</span>
+            Green Header
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">Главная</a></li>
+            <li><a href="#">О нас</a></li>
+            <li><a href="#">Услуги</a></li>
+            <li><a href="#">Портфолио</a></li>
+            <li><a href="#">Контакты</a></li>
+        </ul>
+    </header>
+    
+    <div class="content">
+
+        <div class="section">
+            <h2>Дополнительный контент для демонстрации прокрутки</h2>
+            <p>Этот раздел добавлен, чтобы продемонстрировать работу липкого заголовка при прокрутке страницы.</p>
+            <p>Липкий заголовок будет оставаться в верхней части экрана, пока вы прокручиваете содержимое этой страницы. Это обеспечивает постоянный доступ к навигации и другим важным элементам интерфейса.</p>
+            <p>Попробуйте прокрутить страницу вниз, чтобы увидеть эффект "прилипания" заголовка.</p>
+        </div>
+
+        <div class="section">
+            <h2>Как работает липкое позиционирование?</h2>
+            <p>Прилипание работает именно благодаря свойству <code>position: sticky</code>.</p>
+            
+            <div class="highlight">
+                <p><strong>Ключевые моменты:</strong></p>
+                <p>• <code>position: sticky</code> - основное свойство для прилипания</p>
+                <p>• Работает как гибрид relative + fixed позиционирования</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Преимущества липких заголовков</h2>
+            <p>1. <strong>Удобство навигации</strong> - пользователи всегда имеют доступ к меню</p>
+            <p>2. <strong>Экономия пространства</strong> - не требуется дополнительное место для постоянного отображения</p>
+            <p>3. <strong>Улучшенный UX</strong> - снижает необходимость прокрутки к началу страницы</p>
+            <p>4. <strong>Современный вид</strong> - соответствует современным веб-трендам</p>
+        </div>
+        
+        <div class="section">
+            <h2>Где еще можно использовать липкое позиционирование?</h2>
+            <p><strong>1. Навигационные панели</strong> - как в нашем примере, для постоянного доступа к меню</p>
+            <p><strong>2. Заголовки таблиц</strong> - при прокрутке длинных таблиц заголовки остаются видимыми</p>
+            <p><strong>3. Боковые панели</strong> - для закрепления важной информации или навигации</p>
+            <p><strong>4. Призывы к действию</strong> - кнопки "Купить", "Зарегистрироваться" и т.д.</p>
+        </div>
+    </div>
+</body>
+</html>
